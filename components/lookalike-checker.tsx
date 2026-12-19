@@ -20,6 +20,7 @@ import {
   type LookalikeAnalysis,
   type LookalikeStatus,
 } from '@/lib/phishing/lookalike';
+import { defangForHistory, recordHistoryEntry } from '@/hooks/use-history';
 
 export const LOOKALIKE_EXAMPLES = [
   { label: 'Cyrillic HDFC', value: 'hdfcb\u0430nk[.]com' },
@@ -89,6 +90,14 @@ export function LookalikeChecker({ onFocusChange }: LookalikeCheckerProps) {
     setInput(result.rawHost);
     setError(null);
     setAnalysis(result);
+    const topBrand = result.closestMatches[0];
+    const brandNote = topBrand ? ` · near ${topBrand.brand}` : '';
+    recordHistoryEntry({
+      tool: 'lookalike',
+      summary: `${defangForHistory(result.rawHost, 72)}${brandNote}`,
+      score: result.score,
+      verdict: result.verdict,
+    });
   };
 
   const copyReport = async () => {

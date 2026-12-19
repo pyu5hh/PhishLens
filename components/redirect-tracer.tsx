@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ToolEmptyState, ToolSampleChips } from '@/components/tool-modal';
+import { defangForHistory, recordHistoryEntry } from '@/hooks/use-history';
 
 interface TraceHop {
   step: number;
@@ -94,6 +95,36 @@ export function RedirectTracer({ onFocusChange, onDeepScanUrl }: RedirectTracerP
         return;
       }
       setTrace(data);
+      const firstHost = data.hops[0]?.host || cleaned;
+      const lastHost = data.hops[data.hops.length - 1]?.host || firstHost;
+      const hopText = `${data.totalHops} hop${data.totalHops === 1 ? '' : 's'}`;
+      const routeSummary =
+        firstHost === lastHost
+          ? `${defangForHistory(firstHost, 72)} (${hopText})`
+          : `${defangForHistory(firstHost, 38)} → ${defangForHistory(lastHost, 38)} (${hopText})`;
+      const verdict =
+        data.downgradedToHttp || data.loopDetected
+          ? 'high-risk'
+          : data.crossedDomains || data.startedWithShortener
+            ? 'suspicious'
+            : 'safe';
+      const verdictLabel = data.downgradedToHttp
+        ? 'HTTP downgrade'
+        : data.loopDetected
+          ? 'Redirect loop'
+          : data.crossedDomains
+            ? 'Cross-domain'
+            : data.redirectCount > 0
+              ? 'Same-domain redirect'
+              : 'Direct';
+      recordHistoryEntry({
+        tool: 'redirect',
+        summary: routeSummary,
+        score: null,
+        verdict,
+        verdictLabel,
+        timestamp: data.timestamp,
+      });
     } catch {
       setError('Could not reach the server-side tracer. Try again.');
     } finally {

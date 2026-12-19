@@ -40,9 +40,9 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
   {
     id: 'scan',
     number: '02',
-    title: 'Local heuristic scan',
+    title: 'Heuristic scan',
     description:
-      'PhishLens breaks down the address, payment details or message wording without opening the destination.',
+      'QR, UPI, lookalike and message checks run locally in your browser; link and redirect checks inspect addresses on our server without opening the destination.',
     icon: ScanSearch,
   },
   {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Channel = 'SMS' | 'Email' | 'WhatsApp' | 'UPI request' | 'Link';
 
@@ -250,6 +250,7 @@ function renderHighlighted(text: string, phrases: string[]) {
 }
 
 export default function SpotThePhish() {
+  const cardRef = useRef<HTMLDivElement>(null);
   const [deck, setDeck] = useState<Scenario[]>(SCENARIOS);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -259,6 +260,12 @@ export default function SpotThePhish() {
   useEffect(() => {
     setDeck(shuffleScenarios(SCENARIOS));
   }, []);
+
+  const scrollToQuestionTop = () => {
+    window.requestAnimationFrame(() => {
+      cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
 
   const current = deck[currentIndex];
   const answered = choice !== null;
@@ -279,6 +286,7 @@ export default function SpotThePhish() {
       setCurrentIndex((prev) => prev + 1);
       setChoice(null);
     }
+    scrollToQuestionTop();
   };
 
   const handleReplay = () => {
@@ -287,6 +295,7 @@ export default function SpotThePhish() {
     setScore(0);
     setChoice(null);
     setFinished(false);
+    scrollToQuestionTop();
   };
 
   const progressPct = finished
@@ -716,7 +725,7 @@ export default function SpotThePhish() {
       `}</style>
 
       <div className="stp-frame">
-        <div className="stp-card">
+        <div ref={cardRef} className="stp-card scroll-mt-24">
           {!finished ? (
             <>
               <div className="stp-topbar">

@@ -16,6 +16,7 @@ import {
   ToolWhatToDo,
 } from '@/components/tool-modal';
 import { analyzeUpi, type UpiAnalysis, type UpiStatus } from '@/lib/phishing/upi';
+import { defangForHistory, formatInrAmount, recordHistoryEntry } from '@/hooks/use-history';
 
 /**
  * Edit the 3 UPI sample chips or empty-state text below anytime.
@@ -94,6 +95,13 @@ export function UPIChecker({ onFocusChange }: UPICheckerProps) {
     setInput(cleaned);
     setError(null);
     setAnalysis(result);
+    const amt = result.amount ? ` · ₹${formatInrAmount(result.amount)}` : '';
+    recordHistoryEntry({
+      tool: 'upi',
+      summary: `${defangForHistory(result.vpa || 'UPI payment check', 78)}${amt}`,
+      score: result.score,
+      verdict: result.verdict,
+    });
   };
 
   const copyUpiReport = async () => {
@@ -212,7 +220,7 @@ export function UPIChecker({ onFocusChange }: UPICheckerProps) {
             <div>
               <dt className="font-mono text-[11px] text-[var(--pl-text-body)]">Pre-filled amount</dt>
               <dd className="mt-1 font-mono text-[13px] font-semibold text-[var(--pl-text-main)] tabular-nums">
-                {analysis.amount ? `₹${analysis.amount}` : 'None'}
+                {analysis.amount ? `₹${formatInrAmount(analysis.amount)}` : 'None'}
               </dd>
             </div>
             <div>

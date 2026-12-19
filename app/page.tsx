@@ -27,7 +27,7 @@ import { MessageScanner } from '@/components/message-scanner';
 import { LookalikeChecker } from '@/components/lookalike-checker';
 import { RedirectTracer } from '@/components/redirect-tracer';
 import { URLAnatomy } from '@/components/url-anatomy';
-import { useHistory } from '@/hooks/use-history';
+import { defangForHistory, useHistory } from '@/hooks/use-history';
 import { VERDICT_LABEL, type CheckResult, type ScanResponse } from '@/lib/phishing/types';
 import { STATUS_META, VERDICT_THEME } from '@/lib/phishing/theme';
 
@@ -216,7 +216,8 @@ function ScannerView() {
       }
       updateScanState(toolKey, (prev) => ({ ...prev, result: data }));
       history.add({
-        url: data.url,
+        tool: toolKey,
+        summary: defangForHistory(data.url),
         score: data.score,
         verdict: data.verdict,
         timestamp: data.timestamp,

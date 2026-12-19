@@ -21,6 +21,7 @@ import {
   type MessageAnalysis,
   type MessageStatus,
 } from '@/lib/phishing/message';
+import { recordHistoryEntry } from '@/hooks/use-history';
 
 export const MESSAGE_SAMPLES = [
   {
@@ -100,6 +101,19 @@ export function MessageScanner({ onFocusChange, onDeepScanUrl }: MessageScannerP
     setText(cleaned);
     setError(null);
     setAnalysis(result);
+    const flaggedLabels = result.checks
+      .filter((c) => c.status !== 'pass')
+      .map((c) => c.label)
+      .slice(0, 3);
+    const safeSummary = flaggedLabels.length
+      ? `Message check · ${flaggedLabels.join(', ')}`
+      : 'Message check · No scam signals detected';
+    recordHistoryEntry({
+      tool: 'message',
+      summary: safeSummary,
+      score: result.score,
+      verdict: result.verdict,
+    });
   };
 
   const copyReport = async () => {

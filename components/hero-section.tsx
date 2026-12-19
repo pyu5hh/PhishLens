@@ -239,11 +239,12 @@ export function HeroSection({ protectedMode, inspectionSuiteId = 'tools' }: Hero
       }
 
       // 3. Phone: rises, un-tilts (rotateX + rotateZ), scales to 1.0, AND stays synced with cursor tilt
+      const isCompact = window.innerWidth < 1024;
       const land = easeOutCubic(seg(p, 0, 0.5));
-      const scrollRotX = 42 * (1 - land);
-      const scrollRotZ = -9 * (1 - land);
-      const scrollScale = 0.78 + 0.22 * land;
-      const scrollYOffsetPct = 14 * (1 - land);
+      const scrollRotX = (isCompact ? 24 : 42) * (1 - land);
+      const scrollRotZ = (isCompact ? -4 : -9) * (1 - land);
+      const scrollScale = (isCompact ? 0.88 : 0.78) + (isCompact ? 0.12 : 0.22) * land;
+      const scrollYOffsetPct = (isCompact ? 2 : 14) * (1 - land);
 
       if (phoneRef.current) {
         const sx = (current.x * MAX_PHONE_SHIFT_X).toFixed(2);
@@ -304,10 +305,10 @@ export function HeroSection({ protectedMode, inspectionSuiteId = 'tools' }: Hero
       aria-label="PhishLens hero and interactive app preview"
       className="relative mx-auto max-w-6xl scroll-mt-16 px-6 pb-12 sm:px-8 sm:pb-16"
     >
-      {/* Tall Scroll Track (240vh desktop / 210vh mobile; collapses automatically under reduced motion) */}
-      <div className="relative min-h-[210vh] motion-reduce:min-h-0 lg:min-h-[240vh]">
+      {/* Tall Scroll Track (240vh desktop / 190vh mobile; collapses automatically under reduced motion) */}
+      <div className="relative min-h-[190vh] motion-reduce:min-h-0 lg:min-h-[240vh]">
         {/* Sticky Full-Viewport Stage */}
-        <div className="sticky top-16 flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center overflow-hidden py-8 motion-reduce:relative motion-reduce:top-0 motion-reduce:min-h-0 motion-reduce:py-12">
+        <div className="sticky top-16 flex min-h-[calc(100vh-4rem)] flex-col items-center justify-start overflow-hidden pb-6 pt-5 motion-reduce:relative motion-reduce:top-0 motion-reduce:min-h-0 motion-reduce:py-10 lg:justify-center lg:py-8">
           {/* Top Hero Header — Large Bold Headline, Supporting Copy & CTAs (fades up on scroll) */}
           <div
             ref={copyRef}
@@ -350,7 +351,7 @@ export function HeroSection({ protectedMode, inspectionSuiteId = 'tools' }: Hero
           </div>
 
           {/* Center Stage: Space Black Phone Mockup + Floating Scam Message Cards */}
-          <div className="relative mx-auto mt-6 flex w-full max-w-5xl flex-col items-center justify-center sm:mt-8">
+          <div className="relative mx-auto mt-3 flex w-full max-w-5xl flex-col items-center justify-center sm:mt-6">
             {/* Desktop Floating Scam Message Cards framing the phone (reveal sequentially on scroll + follow cursor) */}
             <div
               aria-hidden="true"
@@ -610,13 +611,11 @@ export function HeroSection({ protectedMode, inspectionSuiteId = 'tools' }: Hero
 
       {/* Simple Honest Strip Below the Hero */}
       <div className="mx-auto mt-10 max-w-4xl border-y border-[#30363d]/70 py-4 text-center">
-        <p className="font-mono text-xs tracking-tight text-[#9ba3af]">
-          URL X-Ray <span className="mx-1.5 text-[#30363d]">·</span> QR Guard{' '}
-          <span className="mx-1.5 text-[#30363d]">·</span> UPI Check{' '}
-          <span className="mx-1.5 text-[#30363d]">·</span> WhatsApp Fraud{' '}
-          <span className="mx-1.5 text-[#30363d]">·</span>{' '}
-          <span className="text-[#f3f5f7]">100% in-browser</span>
-        </p>
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-xs tracking-tight text-[#9ba3af]">
+          <span className="whitespace-nowrap text-[#f3f5f7]">QR · UPI · Message checks on-device</span>
+          <span className="hidden text-[#30363d] sm:inline" aria-hidden="true">·</span>
+          <span className="whitespace-nowrap">Link &amp; redirect checks without opening the destination</span>
+        </div>
       </div>
     </section>
   );

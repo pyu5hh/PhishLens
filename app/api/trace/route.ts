@@ -56,6 +56,44 @@ export interface TraceHop {
   error?: string;
 }
 
+const MULTI_PART_TLDS = new Set([
+  'co.in',
+  'org.in',
+  'gov.in',
+  'ac.in',
+  'net.in',
+  'nic.in',
+  'res.in',
+  'edu.in',
+  'co.uk',
+  'org.uk',
+  'gov.uk',
+  'ac.uk',
+  'com.au',
+  'org.au',
+  'gov.au',
+  'co.jp',
+  'com.sg',
+  'com.br',
+]);
+
+function getRegistrableDomain(host: string): string {
+  const clean = host.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
+  if (!clean || isIP(clean)) return clean;
+  const parts = clean.split('.').filter(Boolean);
+  if (parts.length <= 2) return clean;
+  const lastTwo = `${parts[parts.length - 2]}.${parts[parts.length - 1]}`;
+  if (MULTI_PART_TLDS.has(lastTwo) && parts.length >= 3) {
+    return `${parts[parts.length - 3]}.${lastTwo}`;
+  }
+  return lastTwo;
+}
+
+function isCrossDomainHop(prevHost: string | null, nextHost: string): boolean {
+  if (!prevHost) return false;
+  return getRegistrableDomain(prevHost) !== getRegistrableDomain(nextHost);
+}
+
 function isPrivateIp(ip: string): boolean {
   const version = isIP(ip);
   if (version === 4) {
@@ -199,7 +237,7 @@ export async function POST(request: Request) {
         durationMs: 0,
         isRedirect: false,
         isShortener: KNOWN_SHORTENERS.has(currentUrl.hostname.toLowerCase()),
-        crossDomain: Boolean(previousHost && previousHost !== currentUrl.hostname.toLowerCase()),
+        crossDomain: isCrossDomainHop(previousHost, currentUrl.hostname.toLowerCase()),
         downgradedToHttp: previousProtocol === 'https:' && currentUrl.protocol === 'http:',
         error: message,
       });
@@ -208,7 +246,7 @@ export async function POST(request: Request) {
 
     const host = currentUrl.hostname.toLowerCase();
     const isShortener = KNOWN_SHORTENERS.has(host);
-    const crossDomain = Boolean(previousHost && previousHost !== host);
+    const crossDomain = isCrossDomainHop(previousHost, host);
     const downgradedToHttp = previousProtocol === 'https:' && currentUrl.protocol === 'http:';
     const startedAt = Date.now();
 

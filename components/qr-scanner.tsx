@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { ToolEmptyState, ToolVerdictBanner, ToolWhatToDo } from '@/components/tool-modal';
 import { analyzeUpi } from '@/lib/phishing/upi';
+import { defangForHistory, formatInrAmount, recordHistoryEntry } from '@/hooks/use-history';
 
 const ACCEPTED_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -94,7 +95,35 @@ export function QRScanner({ onUrlDetected, onClear }: QRScannerProps) {
         }
 
         setPayload(decoded.data);
-        if (/^https?:\/\//i.test(decoded.data)) onUrlDetected(decoded.data);
+        if (/^https?:\/\//i.test(decoded.data)) {
+          onUrlDetected(decoded.data);
+        } else if (decoded.data.toLowerCase().startsWith('upi://pay')) {
+          const parsedUpi = analyzeUpi(decoded.data);
+          if (parsedUpi) {
+            const amt = parsedUpi.amount ? ` · ₹${formatInrAmount(parsedUpi.amount)}` : '';
+            recordHistoryEntry({
+              tool: 'qr',
+              summary: `QR UPI · ${defangForHistory(parsedUpi.vpa || 'payment request', 72)}${amt}`,
+              score: parsedUpi.score,
+              verdict: parsedUpi.verdict,
+            });
+          }
+        } else if (/^(javascript:|data:|file:)/i.test(decoded.data)) {
+          recordHistoryEntry({
+            tool: 'qr',
+            summary: 'QR payload · Blocked unsafe scheme',
+            score: 95,
+            verdict: 'high-risk',
+          });
+        } else {
+          recordHistoryEntry({
+            tool: 'qr',
+            summary: 'QR text payload (no link or UPI detected)',
+            score: null,
+            verdict: 'safe',
+            verdictLabel: 'Plain text',
+          });
+        }
       };
       image.onerror = () => {
         setDecoding(false);
@@ -283,7 +312,7 @@ export function QRScanner({ onUrlDetected, onClear }: QRScannerProps) {
                     Pre-filled amount
                   </dt>
                   <dd className="mt-1 font-mono text-[13px] font-semibold text-[var(--pl-text-main)] tabular-nums">
-                    {upiAnalysis.amount ? `₹${upiAnalysis.amount}` : 'None'}
+                    {upiAnalysis.amount ? `₹${formatInrAmount(upiAnalysis.amount)}` : 'None'}
                   </dd>
                 </div>
               </dl>

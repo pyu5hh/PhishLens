@@ -6,7 +6,6 @@ import {
   AtSign,
   IndianRupee,
   MessageSquareWarning,
-  QrCode,
   Route,
   ScanLine,
   ShieldAlert,
@@ -92,15 +91,10 @@ function BentoCard({
   );
 
   const previewBlock = (
-    <div className="relative flex-1 overflow-hidden px-5 pt-5 sm:px-7 sm:pt-6">
-      <div className="relative h-full min-h-[206px] w-full overflow-hidden rounded-2xl border border-[#30363d]/80 bg-[var(--pl-panel-bg)] p-4 sm:min-h-[222px]">
+    <div className="relative flex-1 px-5 py-5 sm:px-7 sm:py-6">
+      <div className="relative flex h-full min-h-[206px] w-full flex-col justify-center rounded-2xl border border-[#30363d]/80 bg-[var(--pl-panel-bg)] p-4 sm:min-h-[222px]">
         {preview}
       </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-10"
-        style={{ background: 'linear-gradient(rgba(22, 27, 34, 0), var(--pl-card-bg))' }}
-      />
     </div>
   );
 
@@ -175,8 +169,9 @@ export function ScannerBento({ onSelectTool }: ScannerBentoProps) {
             Pick a lens to inspect before you act
           </h2>
         </div>
-        <p className="max-w-xs text-[15px] leading-[1.6] text-[var(--pl-text-body)]">
-          Click any card to open the scanner in a focused overlay. Everything runs privately.
+        <p className="max-w-sm text-[15px] leading-[1.6] text-[var(--pl-text-body)]">
+          Most checks run on your device. Link and redirect checks use our server without opening the
+          destination.
         </p>
       </div>
 
@@ -192,34 +187,34 @@ export function ScannerBento({ onSelectTool }: ScannerBentoProps) {
           preview={
             <div className="flex flex-col gap-3 text-left">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[var(--pl-subpanel-bg)] px-3 py-2.5">
-                <span className="flex min-w-0 items-center gap-2 font-mono text-[13px] text-[var(--pl-text-main)]">
+                <span className="flex min-w-0 items-center gap-2 font-mono text-[12px] text-[var(--pl-text-main)] sm:text-[13px]">
                   <ScanLine className="h-4 w-4 shrink-0 text-[var(--pl-accent)]" strokeWidth={1.7} />
-                  <span className="truncate">hxxp://paypal.com.verify-login[.]xyz</span>
+                  <span className="break-all">hxxp://paypal.com.verify-login[.]xyz</span>
                 </span>
                 <span className="shrink-0 rounded-md border border-[#FF6B5E]/35 bg-[#FF6B5E]/[0.12] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#FF7E73] tabular-nums">
                   88/100
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <div className="rounded-xl border border-[#FF6B5E]/30 bg-[#FF6B5E]/[0.09] p-2.5">
                   <p className="font-mono text-[11px] font-medium text-[#FF8F85]">Protocol</p>
-                  <p className="mt-1 font-mono text-[13px] font-medium text-[#FF7E73]">http</p>
+                  <p className="mt-1 font-mono text-[12px] font-medium text-[#FF7E73]">http</p>
                 </div>
                 <div className="rounded-xl border border-[#F5B544]/30 bg-[#F5B544]/[0.09] p-2.5">
                   <p className="font-mono text-[11px] font-medium text-[#F7C66A]">Subdomain</p>
-                  <p className="mt-1 truncate font-mono text-[13px] font-medium text-[#F5B544]">
+                  <p className="mt-1 break-all font-mono text-[12px] font-medium text-[#F5B544]">
                     paypal.com
                   </p>
                 </div>
                 <div className="rounded-xl border border-[#FF6B5E]/30 bg-[#FF6B5E]/[0.09] p-2.5">
                   <p className="font-mono text-[11px] font-medium text-[#FF8F85]">True host</p>
-                  <p className="mt-1 truncate font-mono text-[13px] font-medium text-[#FF7E73]">
+                  <p className="mt-1 break-all font-mono text-[12px] font-medium text-[#FF7E73]">
                     verify-login[.]xyz
                   </p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[var(--pl-subpanel-bg)] px-3 py-2 text-xs text-[var(--pl-text-body)]">
-                <span>Brand impersonation &amp; suspicious TLD flagged</span>
+                <span>Brand spoofing &amp; risky TLD flagged</span>
                 <span className="font-mono text-[11px] font-semibold text-[var(--pl-safe)]">
                   Defang ready
                 </span>
@@ -237,18 +232,46 @@ export function ScannerBento({ onSelectTool }: ScannerBentoProps) {
           description="Decode QR screenshots locally via upload or Ctrl + V before opening hidden links or payment requests."
           onSelect={onSelectTool}
           preview={
-            <div className="flex h-full flex-col items-center justify-center gap-3.5 text-center">
-              <div className="relative flex h-24 w-24 items-center justify-center rounded-xl border border-dashed border-white/[0.16] bg-[var(--pl-subpanel-bg)]">
-                <QrCode className="h-11 w-11 text-[var(--pl-accent)]" strokeWidth={1.5} />
-                <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#43D17C]/40 bg-[#43D17C]/[0.16] text-[var(--pl-safe)]">
-                  <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.8} />
-                </span>
+            <div className="flex flex-col gap-3 text-left">
+              <div className="flex items-center gap-3.5 rounded-xl border border-white/[0.08] bg-[var(--pl-subpanel-bg)] p-3">
+                {/* Fictional decorative QR-like pattern (non-scannable) */}
+                <div
+                  aria-hidden="true"
+                  className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-white/[0.12] bg-[#0b0f14] p-2"
+                >
+                  <svg viewBox="0 0 28 28" className="h-full w-full" fill="none">
+                    <rect x="1" y="1" width="8" height="8" rx="1.5" stroke="#6fd396" strokeWidth="2" />
+                    <rect x="4" y="4" width="2" height="2" fill="#6fd396" />
+                    <rect x="19" y="1" width="8" height="8" rx="1.5" stroke="#6fd396" strokeWidth="2" />
+                    <rect x="22" y="4" width="2" height="2" fill="#6fd396" />
+                    <rect x="1" y="19" width="8" height="8" rx="1.5" stroke="#6fd396" strokeWidth="2" />
+                    <rect x="4" y="22" width="2" height="2" fill="#6fd396" />
+                    <rect x="12" y="3" width="3" height="3" rx="0.6" fill="#9ba3af" />
+                    <rect x="12" y="9" width="3" height="3" rx="0.6" fill="#6fd396" />
+                    <rect x="16" y="12" width="3" height="3" rx="0.6" fill="#9ba3af" />
+                    <rect x="12" y="15" width="3" height="3" rx="0.6" fill="#9ba3af" />
+                    <rect x="21" y="15" width="3" height="3" rx="0.6" fill="#6fd396" />
+                    <rect x="15" y="21" width="4" height="4" rx="0.8" fill="#9ba3af" />
+                    <rect x="22" y="22" width="3" height="3" rx="0.6" fill="#6fd396" />
+                  </svg>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[var(--pl-safe)]">
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
+                    <span>Decoded locally</span>
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-[var(--pl-text-body)]">
+                    Inspects hidden links or UPI payees before you open.
+                  </p>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-[var(--pl-text-body)]">
-                <span className="rounded-md border border-white/[0.12] bg-[var(--pl-subpanel-bg)] px-2 py-0.5 font-semibold text-[var(--pl-text-main)]">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span className="rounded-md border border-white/[0.12] bg-[var(--pl-subpanel-bg)] px-2.5 py-1 font-semibold text-[var(--pl-text-main)]">
                   Ctrl + V
                 </span>
-                <span>Decoded 100% in browser</span>
+                <span className="rounded-md border border-[#43D17C]/30 bg-[#43D17C]/[0.1] px-2.5 py-1 font-medium text-[var(--pl-safe)]">
+                  PNG · JPG · WebP
+                </span>
               </div>
             </div>
           }
@@ -265,15 +288,15 @@ export function ScannerBento({ onSelectTool }: ScannerBentoProps) {
           preview={
             <div className="flex flex-col gap-2.5 text-left">
               <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[var(--pl-subpanel-bg)] px-3 py-2.5">
-                <span className="flex min-w-0 items-center gap-1.5 font-mono text-[13px] text-[var(--pl-text-main)]">
+                <span className="flex min-w-0 items-center gap-1.5 font-mono text-[12px] text-[var(--pl-text-main)] sm:text-[13px]">
                   <IndianRupee
                     className="h-3.5 w-3.5 shrink-0 text-[var(--pl-accent)]"
                     strokeWidth={1.7}
                   />
-                  <span className="truncate">sbi-kyc-refund@okaxis</span>
+                  <span className="break-all">sbi-kyc-refund[@]okaxis</span>
                 </span>
               </div>
-              <div className="flex items-center justify-between rounded-xl border border-[#FF6B5E]/35 bg-[#FF6B5E]/[0.12] px-3 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FF6B5E]/35 bg-[#FF6B5E]/[0.12] px-3 py-2.5">
                 <span className="text-xs font-medium text-[#FF8F85]">Pre-filled amount</span>
                 <span className="font-mono text-[13px] font-semibold text-[#FF7E73] tabular-nums">
                   ₹4,999
@@ -346,22 +369,22 @@ export function ScannerBento({ onSelectTool }: ScannerBentoProps) {
                   U+0430 Cyrillic
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div className="rounded-xl border border-[#F5B544]/30 bg-[#F5B544]/[0.09] p-2.5">
                   <p className="font-mono text-[11px] font-medium text-[#F7C66A]">Punycode DNS</p>
-                  <p className="mt-1 truncate font-mono text-[13px] font-medium text-[#F5B544]">
+                  <p className="mt-1 break-all font-mono text-[12px] font-medium text-[#F5B544]">
                     xn--hdfcbnk-9ve[.]com
                   </p>
                 </div>
                 <div className="rounded-xl border border-[#43D17C]/30 bg-[#43D17C]/[0.09] p-2.5">
                   <p className="font-mono text-[11px] font-medium text-[#7FE8A8]">Closest brand</p>
-                  <p className="mt-1 truncate font-mono text-[13px] font-medium text-[var(--pl-safe)]">
+                  <p className="mt-1 font-mono text-[12px] font-medium text-[var(--pl-safe)]">
                     HDFC Bank · dist 0
                   </p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[var(--pl-subpanel-bg)] px-3 py-2 text-xs text-[var(--pl-text-body)]">
-                <span>16 Indian banks &amp; portals monitored</span>
+                <span>16 Indian banks &amp; portals</span>
                 <span className="font-mono text-[11px] font-semibold text-[var(--pl-accent)]">
                   Levenshtein + IDN
                 </span>
