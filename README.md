@@ -1,8 +1,8 @@
-# PhishLens
+# PreClick
 
 **Safe by default, verified before you click.**
 
-PhishLens is a privacy-first phishing, QR (quishing), UPI, and WhatsApp/SMS scam inspector built for everyday users in India. It analyzes suspicious links, QR screenshots, UPI payment handles, and scam messages locally or via hardened server-side inspection without opening untrusted destination pages.
+PreClick is a privacy-first phishing, QR (quishing), UPI, and WhatsApp/SMS scam inspector built for everyday users in India. It analyzes suspicious links, QR screenshots, UPI payment handles, and scam messages locally or via hardened server-side inspection without opening untrusted destination pages.
 
 ## Inspection Suite
 
@@ -38,7 +38,7 @@ Also includes:
 
 ```bash
 git clone <your-repo-url>
-cd PhishLens
+cd PreClick
 npm install
 npm run dev
 ```
@@ -47,7 +47,7 @@ Open `localhost:3000` in your browser.
 
 ### Optional: Threat Intelligence API
 
-By default, PhishLens runs in heuristics-only mode with no API keys required. To enable optional VirusTotal v3 URL lookups on `/api/scan`, create a `.env.local` file in the project root:
+By default, PreClick runs in heuristics-only mode with no API keys required. To enable optional VirusTotal v3 URL lookups on `/api/scan`, create a `.env.local` file in the project root:
 
 ```env
 THREAT_API_KEY=your_virustotal_api_key

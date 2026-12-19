@@ -241,7 +241,7 @@ function ScannerView() {
       .map((check) => CHECK_LABEL[check.id] ?? check.label)
       .join(', ') || 'None';
     const report = [
-      'PhishLens Threat Report',
+      'PreClick Threat Report',
       `Verdict: ${VERDICT_LABEL[activeResult.verdict]}`,
       `Risk Score: ${activeResult.score}/100`,
       `Defanged URL: ${defangUrl(activeResult.url)}`,
@@ -334,7 +334,7 @@ function ScannerView() {
                 Website link to inspect
               </label>
               <p id="url-scan-help" className="mt-1 text-xs leading-5 text-[var(--pl-text-body)]">
-                Paste any link from SMS, WhatsApp, email, or social media. PhishLens will not open it.
+                Paste any link from SMS, WhatsApp, email, or social media. PreClick will not open it.
               </p>
               <form
                 noValidate
@@ -539,7 +539,7 @@ function ScannerView() {
 
       <footer className="mx-auto flex max-w-6xl flex-col gap-6 border-t border-[#30363d]/60 px-6 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-8">
         <div>
-          <p className="flex items-center gap-2 text-sm font-semibold tracking-[-0.02em] text-[#f3f5f7]"><ShieldCheck className="h-4 w-4 text-[#6fd396]" strokeWidth={1.6} /> PhishLens</p>
+          <p className="flex items-center gap-2 text-sm font-semibold tracking-[-0.02em] text-[#f3f5f7]"><ShieldCheck className="h-4 w-4 text-[#6fd396]" strokeWidth={1.6} /> PreClick</p>
           <p className="mt-2 max-w-md text-xs leading-5 text-[#9ba3af]">A lightweight link check for moments when something feels off. Never share sensitive information based on a scan alone.</p>
         </div>
         <p className="flex items-start gap-2 text-xs text-[#646d7a]"><ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={1.6} /> Heuristics are guidance, not a guarantee.</p>

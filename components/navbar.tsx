@@ -58,7 +58,7 @@ export function Navbar() {
             </span>
             <span className="flex flex-col leading-tight">
               <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#f3f5f7]">
-                Phish<span className="text-[#52b77a]">Lens</span>
+                Pre<span className="text-[#52b77a]">Click</span>
               </span>
               <span className="hidden text-[11px] text-[#646d7a] sm:block">
                 Safe by default, verified before you click
@@ -111,7 +111,7 @@ export function Navbar() {
                 <ShieldCheck className="h-4 w-4" strokeWidth={1.6} />
               </span>
               <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#f3f5f7]">
-                Phish<span className="text-[#52b77a]">Lens</span>
+                Pre<span className="text-[#52b77a]">Click</span>
               </span>
             </Link>
 

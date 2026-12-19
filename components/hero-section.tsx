@@ -302,7 +302,7 @@ export function HeroSection({ protectedMode, inspectionSuiteId = 'tools' }: Hero
     <section
       id="scanner"
       ref={heroRef}
-      aria-label="PhishLens hero and interactive app preview"
+      aria-label="PreClick hero and interactive app preview"
       className="relative mx-auto max-w-6xl scroll-mt-16 px-6 pb-12 sm:px-8 sm:pb-16"
     >
       {/* Tall Scroll Track (240vh desktop / 190vh mobile; collapses automatically under reduced motion) */}
@@ -316,12 +316,12 @@ export function HeroSection({ protectedMode, inspectionSuiteId = 'tools' }: Hero
           >
             <p className="animate-page-in mb-3 flex items-center gap-2 font-mono text-xs font-medium text-[#9ba3af]">
               <span className="h-px w-5 bg-[#30363d]" />
-              PhishLens
+              PreClick
               <span className="h-px w-5 bg-[#30363d]" />
             </p>
 
             <h1 className="animate-page-in text-balance text-[clamp(2.5rem,6.5vw,4.75rem)] font-semibold leading-[1.0] tracking-[-0.04em] text-[#f3f5f7] [animation-delay:60ms]">
-              Meet PhishLens
+              Meet PreClick
             </h1>
 
             <p className="animate-page-in mt-4 max-w-xl text-sm leading-6 text-[#9ba3af] [animation-delay:110ms] sm:text-base sm:leading-7">
@@ -495,11 +495,11 @@ export function HeroSection({ protectedMode, inspectionSuiteId = 'tools' }: Hero
                           </p>
                         </div>
 
-                        {/* Screen Frame 2: Scroll-Driven Live PhishLens Scan Feed (PhishLens Dark Theme + Defanged) */}
+                        {/* Screen Frame 2: Scroll-Driven Live PreClick Scan Feed (PreClick Dark Theme + Defanged) */}
                         <div className="space-y-2.5 pb-4 pt-2 text-left">
                           <div className="flex items-center justify-between px-1">
                             <span className="font-mono text-[11px] font-semibold text-[#6fd396]">
-                              PhishLens · Live Checks
+                              PreClick · Live Checks
                             </span>
                             <span className="font-mono text-[10px] text-[#646d7a]">Defanged</span>
                           </div>

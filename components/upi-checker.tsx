@@ -112,7 +112,7 @@ export function UPIChecker({ onFocusChange }: UPICheckerProps) {
         .map((c) => c.label)
         .join(', ') || 'None';
     const report = [
-      'PhishLens UPI Safety Report',
+      'PreClick UPI Safety Report',
       `Verdict: ${REPORT_VERDICT_LABEL[analysis.verdict]} (${analysis.score}/100)`,
       `Payee VPA: ${analysis.vpa || 'N/A'}`,
       `Bank/App Suffix: ${analysis.handle ? `@${analysis.handle}` : 'Unknown'}`,

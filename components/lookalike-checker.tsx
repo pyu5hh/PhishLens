@@ -105,7 +105,7 @@ export function LookalikeChecker({ onFocusChange }: LookalikeCheckerProps) {
     const defanged = analysis.rawHost.replace(/\./g, '[.]');
     const topBrand = analysis.closestMatches[0];
     const report = [
-      'PhishLens Lookalike & Homograph Report',
+      'PreClick Lookalike & Homograph Report',
       `Verdict: ${REPORT_VERDICT_LABEL[analysis.verdict]} (${analysis.score}/100)`,
       `Defanged Host: ${defanged}`,
       `Punycode: ${analysis.punycodeHost.replace(/\./g, '[.]')}`,

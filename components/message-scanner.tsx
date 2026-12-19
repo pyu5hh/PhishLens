@@ -127,7 +127,7 @@ export function MessageScanner({ onFocusChange, onDeepScanUrl }: MessageScannerP
       ? analysis.extractedUrls.map(defangTextUrl).join(', ')
       : 'None';
     const report = [
-      'PhishLens WhatsApp / SMS Fraud Report',
+      'PreClick WhatsApp / SMS Fraud Report',
       `Verdict: ${REPORT_VERDICT_LABEL[analysis.verdict]} (${analysis.score}/100)`,
       `Flagged Signals: ${flagged}`,
       `Triggers Detected: ${analysis.matchedPhrases.slice(0, 6).join(', ') || 'None'}`,

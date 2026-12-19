@@ -24,7 +24,7 @@ export default function HistoryPage() {
               Scan history
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-6 text-[#9ba3af]">
-              Recent checks from all 6 PhishLens tools, saved only in this browser. QR images, full
+              Recent checks from all 6 PreClick tools, saved only in this browser. QR images, full
               messages and private inputs are never stored, and links are defanged so they cannot be
               clicked accidentally.
             </p>

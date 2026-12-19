@@ -91,7 +91,7 @@ export const HOW_IT_WORKS_DEMO = {
     },
   ],
   noVisitNote:
-    'Destination never opened — PhishLens inspects the address and wording without loading the website.',
+    'Destination never opened — PreClick inspects the address and wording without loading the website.',
   verdict: {
     label: 'Likely Scam',
     score: 92,
@@ -140,7 +140,7 @@ export function HowItWorks() {
             One private check, a clear answer
           </h2>
           <p className="mt-3 text-sm leading-6 text-[#9ba3af] sm:text-base">
-            PhishLens reads the link, QR payload, UPI ID or message text itself — never opening the
+            PreClick reads the link, QR payload, UPI ID or message text itself — never opening the
             page behind it. Select a step to inspect the flow.
           </p>
         </div>
@@ -158,7 +158,7 @@ export function HowItWorks() {
         {/* Left: Selectable Steps with Connecting Progress Line */}
         <div
           role="tablist"
-          aria-label="How a PhishLens check works"
+          aria-label="How a PreClick check works"
           className="relative space-y-3"
         >
           {/* Subtle vertical connecting line behind the step icons */}

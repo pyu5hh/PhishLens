@@ -729,7 +729,7 @@ export default function SpotThePhish() {
           {!finished ? (
             <>
               <div className="stp-topbar">
-                <p className="stp-kicker">PhishLens · Spot the Phish</p>
+                <p className="stp-kicker">PreClick · Spot the Phish</p>
                 <p className="stp-counter">
                   {currentIndex + 1} / {deck.length} · score {score}
                 </p>
@@ -829,7 +829,7 @@ export default function SpotThePhish() {
           ) : (
             <div>
               <div className="stp-topbar">
-                <p className="stp-kicker">PhishLens · Final score</p>
+                <p className="stp-kicker">PreClick · Final score</p>
                 <p className="stp-counter">{deck.length} / {deck.length} completed</p>
               </div>
 

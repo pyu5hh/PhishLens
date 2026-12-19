@@ -135,7 +135,7 @@ export function RedirectTracer({ onFocusChange, onDeepScanUrl }: RedirectTracerP
   const copyTrace = async () => {
     if (!trace) return;
     const lines = [
-      'PhishLens Redirect Chain Report',
+      'PreClick Redirect Chain Report',
       `Total Hops: ${trace.totalHops} (${trace.redirectCount} redirect${trace.redirectCount === 1 ? '' : 's'})`,
       `Crossed Domains: ${trace.crossedDomains ? 'Yes' : 'No'}`,
       `HTTP Downgrade: ${trace.downgradedToHttp ? 'Yes' : 'No'}`,

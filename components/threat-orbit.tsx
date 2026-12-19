@@ -251,7 +251,7 @@ export function ThreatOrbit({ onSelectTool }: ThreatOrbitProps) {
       id="threats"
       ref={sec}
       className="to scroll-mt-16"
-      aria-label="Scams caught by PhishLens"
+      aria-label="Scams caught by PreClick"
     >
       <style>{css}</style>
       <div ref={stage} className="to-stage">

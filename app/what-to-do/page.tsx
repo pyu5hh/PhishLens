@@ -222,7 +222,7 @@ const EVIDENCE_ITEMS = [
   {
     number: '03',
     title: 'Defanged link or VPA',
-    text: 'Run the suspicious link in PhishLens and copy the defanged report so you can share evidence safely.',
+    text: 'Run the suspicious link in PreClick and copy the defanged report so you can share evidence safely.',
   },
   {
     number: '04',

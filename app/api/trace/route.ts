@@ -256,7 +256,7 @@ export async function POST(request: Request) {
         redirect: 'manual',
         signal: AbortSignal.timeout(HOP_TIMEOUT_MS),
         headers: {
-          'User-Agent': 'PhishLens-RedirectTracer/1.0',
+          'User-Agent': 'PreClick-RedirectTracer/1.0',
           Accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
         },
       });
