@@ -23,7 +23,7 @@ export function ToolModal({
   eyebrow,
   title,
   description,
-  privacyNote = 'Checked locally in your browser. Nothing is uploaded or stored.',
+  privacyNote = 'Checked locally in your browser. Nothing is uploaded.',
   onClose,
   children,
 }: ToolModalProps) {
@@ -265,9 +265,36 @@ export function ToolVerdictBanner({
   );
 }
 
-export function ToolWhatToDo({ verdict }: { verdict: SharedVerdict }) {
-  const steps =
-    verdict === 'high-risk'
+export type ToolAdviceContext = 'url' | 'qr-url' | 'upi' | 'message' | 'lookalike';
+
+export function ToolWhatToDo({
+  verdict,
+  context = 'upi',
+}: {
+  verdict: SharedVerdict;
+  context?: ToolAdviceContext;
+}) {
+  const isLinkContext = context === 'url' || context === 'qr-url' || context === 'lookalike';
+
+  const steps = isLinkContext
+    ? verdict === 'high-risk'
+      ? [
+          'Do not open this link, sign in, or download any file (.apk or document) from it.',
+          'If you need the service, open a new tab and type the official website address yourself.',
+          'If you already entered a password or OTP, change your password and contact your bank immediately.',
+          'Report cyber fraud by calling 1930 or filing a complaint at cybercrime[.]gov[.]in.',
+        ]
+      : verdict === 'suspicious'
+        ? [
+            'Pause before opening this link — verify the domain spelling and sender first.',
+            'Avoid entering passwords, card details, or OTPs on pages reached from unsolicited messages.',
+            'When in doubt, visit the official website or app directly instead of tapping the link.',
+          ]
+        : [
+            'No major phishing signals were found in the URL structure alone.',
+            'Heuristics cannot inspect page content — still verify the domain in your browser before signing in.',
+          ]
+    : verdict === 'high-risk'
       ? [
           'Do not pay, click, or approve any collect request.',
           'Never share an OTP or enter your UPI PIN — receiving money never requires a PIN.',
@@ -282,7 +309,7 @@ export function ToolWhatToDo({ verdict }: { verdict: SharedVerdict }) {
           ]
         : [
             'No major red flags were found in the structure alone.',
-            'Still verify the registered recipient name inside your UPI app or browser before proceeding.',
+            'Still verify the registered recipient name inside your UPI app before sending money.',
           ];
 
   return (

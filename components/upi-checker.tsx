@@ -281,7 +281,7 @@ export function UPIChecker({ onFocusChange }: UPICheckerProps) {
             })}
           </div>
 
-          <ToolWhatToDo verdict={analysis.verdict} />
+          <ToolWhatToDo verdict={analysis.verdict} context="upi" />
         </div>
       )}
     </div>

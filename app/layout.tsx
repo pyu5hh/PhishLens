@@ -18,17 +18,17 @@ const favicon = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www
 
 export const metadata: Metadata = {
   title: 'PhishLens — Safe by default, verified before you click',
-  description: 'Scan URLs, QR codes, UPI IDs, and banking messages locally before you click or pay.',
+  description: 'Inspect suspicious links, QR codes, UPI IDs, and WhatsApp messages before you click or pay.',
   icons: { icon: favicon },
   openGraph: {
     title: 'PhishLens — Safe by default, verified before you click',
-    description: 'Scan URLs, QR codes, UPI IDs, and banking messages locally before you click or pay.',
+    description: 'Inspect suspicious links, QR codes, UPI IDs, and WhatsApp messages before you click or pay.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'PhishLens — Safe by default, verified before you click',
-    description: 'Scan URLs, QR codes, UPI IDs, and banking messages locally before you click or pay.',
+    description: 'Inspect suspicious links, QR codes, UPI IDs, and WhatsApp messages before you click or pay.',
   },
 };
 

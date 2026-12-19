@@ -23,9 +23,10 @@ const QR_EMPTY_STATE =
 
 interface QRScannerProps {
   onUrlDetected: (payload: string) => void;
+  onClear?: () => void;
 }
 
-export function QRScanner({ onUrlDetected }: QRScannerProps) {
+export function QRScanner({ onUrlDetected, onClear }: QRScannerProps) {
   const fileInput = useRef<HTMLInputElement>(null);
   const objectUrl = useRef<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -43,13 +44,15 @@ export function QRScanner({ onUrlDetected }: QRScannerProps) {
     setPayload(null);
     setError(null);
     setDecoding(false);
+    onClear?.();
     if (fileInput.current) fileInput.current.value = '';
-  }, []);
+  }, [onClear]);
 
   const decodeFile = useCallback(
     (file: File) => {
       setError(null);
       setPayload(null);
+      onClear?.();
 
       if (!ACCEPTED_TYPES.has(file.type)) {
         setError('Use a PNG, JPEG, or WebP image.');
@@ -99,7 +102,7 @@ export function QRScanner({ onUrlDetected }: QRScannerProps) {
       };
       image.src = imageUrl;
     },
-    [onUrlDetected],
+    [onClear, onUrlDetected],
   );
 
   useEffect(() => {
@@ -296,7 +299,7 @@ export function QRScanner({ onUrlDetected }: QRScannerProps) {
                     ))}
                 </ul>
               )}
-              <ToolWhatToDo verdict={upiAnalysis.verdict} />
+              <ToolWhatToDo verdict={upiAnalysis.verdict} context="upi" />
             </div>
           )}
 

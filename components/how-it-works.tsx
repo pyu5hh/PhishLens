@@ -57,7 +57,7 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
 export const HOW_IT_WORKS_DEMO = {
   sampleMessage: 'URGENT: Verify your SBI KYC now: hxxps://sbi-kyc-update[.]xyz/login',
   inputTypes: ['Link', 'QR', 'UPI', 'Message'] as const,
-  privacyNote: 'Checked locally. Nothing is uploaded.',
+  privacyNote: 'Message, UPI, QR and lookalike checks run locally in your browser.',
   anatomyItems: [
     {
       field: 'Claimed brand',
@@ -91,7 +91,7 @@ export const HOW_IT_WORKS_DEMO = {
     },
   ],
   noVisitNote:
-    'Destination never opened — PhishLens inspects only the address and wording locally without visiting the website.',
+    'Destination never opened — PhishLens inspects the address and wording without loading the website.',
   verdict: {
     label: 'Likely Scam',
     score: 92,

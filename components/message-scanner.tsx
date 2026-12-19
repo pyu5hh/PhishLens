@@ -298,7 +298,7 @@ export function MessageScanner({ onFocusChange, onDeepScanUrl }: MessageScannerP
             })}
           </div>
 
-          <ToolWhatToDo verdict={analysis.verdict} />
+          <ToolWhatToDo verdict={analysis.verdict} context="message" />
         </div>
       )}
     </div>

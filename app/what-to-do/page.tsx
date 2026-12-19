@@ -418,7 +418,7 @@ export default function WhatToDoPage() {
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#30363d]/60 pt-8 sm:flex-row sm:items-center">
           <p className="flex items-center gap-2 text-xs text-[#9ba3af]">
             <ShieldCheck className="h-4 w-4 text-[#6fd396]" strokeWidth={1.6} />
-            PhishLens runs locally in your browser — nothing you inspect is uploaded.
+            QR, UPI, lookalike and message checks run locally; link and redirect checks inspect addresses without storing data.
           </p>
           <p className="flex items-center gap-2 text-xs text-[#646d7a]">
             <ShieldAlert className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />

@@ -309,7 +309,7 @@ export function LookalikeChecker({ onFocusChange }: LookalikeCheckerProps) {
             })}
           </div>
 
-          <ToolWhatToDo verdict={analysis.verdict} />
+          <ToolWhatToDo verdict={analysis.verdict} context="lookalike" />
         </div>
       )}
     </div>

@@ -325,7 +325,8 @@ export function HeroSection({ protectedMode, inspectionSuiteId = 'tools' }: Hero
 
             <p className="animate-page-in mt-4 max-w-xl text-sm leading-6 text-[#9ba3af] [animation-delay:110ms] sm:text-base sm:leading-7">
               Check suspicious links, QR codes, UPI IDs and WhatsApp messages before you click or
-              pay. Everything is checked locally in your browser.
+              pay. QR, UPI, lookalike and message checks run locally; link and redirect checks
+              inspect addresses without opening the page.
             </p>
 
             <div className="animate-page-in mt-6 flex flex-wrap items-center justify-center gap-3 [animation-delay:150ms]">
